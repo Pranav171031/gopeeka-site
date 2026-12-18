@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Gopeeka Jewels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--wine:#4A1428;--gold:#B8924A;--gold2:#E2C58B;--ivory:#FBF7F1;--ink:#2A1A20;--mute:#6a5a5e;--paper:#F3EADF}
+*{box-sizing:border-box}body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 1.2rem 6rem}
+h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--wine);margin:0 0 .3rem}
+.sub{color:var(--mute);margin:0 0 1.2rem}
+.top-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.top-links a{color:var(--wine);text-decoration:none;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;border-bottom:1px solid rgba(74,20,40,.15);position:sticky;top:0;background:var(--ivory);padding-top:.6rem;z-index:5}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:.7rem 1rem;font:inherit;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.tab.on{color:var(--wine);border-bottom-color:var(--gold);font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid rgba(74,20,40,.1);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1.5rem;box-shadow:0 6px 20px rgba(74,20,40,.05)}
+.card h2{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--wine);margin:0 0 .3rem}
+.card .hint,.hint{font-size:.88rem;color:var(--mute);margin:0 0 1.1rem}
+label{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 .3rem}
+input[type=text],input[type=url],textarea,select{width:100%;padding:.7rem .85rem;border:1px solid rgba(74,20,40,.22);border-radius:6px;font:inherit;margin-bottom:1rem;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--wine);color:#fff;border:0;padding:.75rem 1.4rem;border-radius:6px;font:inherit;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;text-decoration:none}
+.btn:hover{background:#6B1F3A}.btn.gold{background:var(--gold);color:var(--wine)}.btn.gold:hover{background:var(--gold2)}
+.btn.outline{background:transparent;border:1px solid var(--wine);color:var(--wine)}.btn.outline:hover{background:var(--wine);color:#fff}
+.btn.danger{background:#a33}.btn.small{padding:.45rem .8rem;font-size:.68rem}.btn:disabled{opacity:.35;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem;align-items:center}
+.gname{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--wine);margin:0 0 .9rem;padding-bottom:.3rem;border-bottom:1px solid rgba(184,146,74,.5)}
+.imgf{display:grid;grid-template-columns:110px 1fr;gap:1rem;align-items:center;margin-bottom:1.1rem;padding:.8rem;background:var(--paper);border-radius:8px}
+.imgf img{width:110px;height:110px;object-fit:cover;border-radius:6px;background:#ddd}
+.imgf .mini{font-size:.8rem;color:var(--mute);margin:.3rem 0 0}
+.imgf input[type=file]{margin:0 0 .5rem;padding:.4rem;font-size:.82rem;width:100%}
+.imgf.changed{outline:2px solid var(--gold)}
+.review-item{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:start;padding:1rem;border:1px solid rgba(74,20,40,.08);border-radius:8px;background:var(--paper);margin-bottom:.8rem}
+.review-item .av{width:64px;height:64px;object-fit:cover;border-radius:50%;background:#ddd;display:grid;place-items:center;color:#888;font-size:.65rem;text-align:center}
+.stars{color:var(--gold)}
+.partner-card{border:1px solid rgba(74,20,40,.12);border-radius:10px;padding:1.1rem;margin-bottom:1rem;background:var(--ivory)}
+.partner-card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--wine)}
+.note{font-size:.88rem;color:var(--mute);background:var(--paper);padding:.8rem 1rem;border-radius:8px;margin-bottom:1.2rem}
+.note.warn{background:#fff4e0;border:1px solid #e9c98a;color:#6b4a10}
+ol.steps{margin:0 0 1.2rem;padding-left:1.2rem}ol.steps li{margin-bottom:.5rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(30px);background:#2e7d32;color:#fff;padding:.8rem 1.4rem;border-radius:8px;opacity:0;pointer-events:none;transition:.35s;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}#toast.err{background:#a33}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-links">
+    <a href="index.html" target="_blank">Home ↗</a><a href="about.html" target="_blank">Our Story ↗</a><a href="reviews.html" target="_blank">Reviews ↗</a><a href="contact.html" target="_blank">Contact ↗</a>
+  </div>
+  <h1>Gopeeka Admin</h1>
+  <p class="sub">Change the text and photos of any page. After saving, open the page to check it, then go to the <b>Publish &amp; Backup</b> tab to make the changes live for everyone.</p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="home">Home</button>
+    <button class="tab" data-p="about">Our Story</button>
+    <button class="tab" data-p="reviews">Client Stories</button>
+    <button class="tab" data-p="contact">Contact</button>
+    <button class="tab" data-p="publish">Publish &amp; Backup</button>
+  </div>
+
+  <div class="panel on" id="p-home">
+    <div id="home-fields"></div>
+    <div class="actions"><button class="btn" id="save-home">Save Home page</button><a class="btn outline" href="index.html" target="_blank">View page ↗</a></div>
+  </div>
+
+  <div class="panel" id="p-about">
+    <div id="about-fields"></div>
+    <div class="card">
+      <h2>Partners (optional)</h2>
+      <p class="hint">Add each partner with a photo, name, role and a short description. They appear on the Our Story page in the order shown here. <b>If you add nobody, the whole partners section stays hidden</b>, so you can leave this empty until it is decided.</p>
+      <div id="partnerList"></div>
+      <div class="actions"><button class="btn gold" id="addPartner">+ Add a partner</button></div>
+    </div>
+    <div class="actions"><button class="btn" id="save-about">Save Our Story page</button><a class="btn outline" href="about.html" target="_blank">View page ↗</a></div>
+  </div>
+
+  <div class="panel" id="p-reviews">
+    <div id="reviews-fields"></div>
+    <div class="actions" style="margin-bottom:1.6rem"><button class="btn" id="save-reviews">Save page text</button><a class="btn outline" href="reviews.html" target="_blank">View page ↗</a></div>
+
+    <div class="card">
+      <h2 id="rformTitle">Add a client story</h2>
+      <p class="hint">Reviews are saved the moment you press the button.</p>
+      <div class="row">
+        <div><label>Customer name</label><input id="rname" type="text" placeholder="Priya Sharma"></div>
+        <div><label>Rating</label><select id="rrating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+      </div>
+      <label>Review text</label>
+      <textarea id="rtext" placeholder="The polki set was even more beautiful in person..."></textarea>
+      <label>Photo (optional)</label>
+      <input id="rphoto" type="file" accept="image/*">
+      <img id="rpreview" style="display:none;max-width:110px;border-radius:8px;margin:.3rem 0 1rem" alt="">
+      <div class="actions">
+        <button class="btn gold" id="rsave">Add review</button>
+        <button class="btn outline" id="rcancel" style="display:none">Cancel editing</button>
+      </div>
+    </div>
+    <div class="card"><h2>Current client stories</h2><p class="hint">These appear on the Client Stories page and the homepage teaser.</p><div id="reviewList"></div></div>
+  </div>
+
+  <div class="panel" id="p-contact">
+    <div class="card">
+      <h2>Contact details</h2>
+      <p class="hint">Used for every WhatsApp, Call, Maps and Instagram button on the whole website.</p>
+      <div class="note warn"><b>Please check:</b> the WhatsApp and phone numbers still show a sample number (98765 43210). Enter your real numbers here before publishing.</div>
+      <div class="row">
+        <div><label>WhatsApp number (country code, no + or spaces)</label><input id="wa" type="text" placeholder="919812345678"></div>
+        <div><label>Phone number</label><input id="phone" type="text" placeholder="+91 98123 45678"></div>
+      </div>
+      <label>Google Maps link</label><input id="maps" type="url">
+      <label>Showroom address</label><input id="address" type="text">
+      <label>Instagram link</label><input id="ig" type="url">
+    </div>
+    <div id="contact-fields"></div>
+    <div class="actions"><button class="btn" id="save-contact">Save contact page</button><a class="btn outline" href="contact.html" target="_blank">View page ↗</a></div>
+  </div>
+
+  <div class="panel" id="p-publish">
+    <div class="card">
+      <h2>Make your changes live</h2>
+      <div class="note warn"><b>Important:</b> when you press Save, the changes are stored only in <b>this browser</b>, so only you can see them. Your customers see them after you do the 3 steps below.</div>
+      <ol class="steps">
+        <li>Press <b>Download site-data.json</b>.</li>
+        <li>Put that file inside the website's <b>assets</b> folder, replacing the old <b>site-data.json</b> (in your hosting's file manager, or send it to your web developer).</li>
+        <li>Refresh the website. Everyone now sees your changes.</li>
+      </ol>
+      <div class="actions"><button class="btn gold" id="dl">Download site-data.json</button><span id="dlinfo" class="hint" style="margin:0"></span></div>
+    </div>
+    <div class="card">
+      <h2>Restore a backup</h2>
+      <p class="hint">Choose a previously downloaded site-data.json to load it back into this admin.</p>
+      <input type="file" id="imp" accept=".json,application/json" style="margin-bottom:.6rem">
+      <div class="actions"><button class="btn danger" id="clear">Discard my unpublished changes</button></div>
+      <p class="hint" style="margin-top:.8rem">Discarding returns this browser to whatever is currently published.</p>
+    </div>
+    <div class="note">Tip: many large photos make the file big. For a few important photos you can also simply replace the file in <b>assets/img</b> with a new photo of the same name.</div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="assets/site-schema.js"></script>
+<script>
+const KEY='gopeeka_admin', S=window.SITE_SCHEMA, D=S.defaults;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state=null, pending={}, partners=[], editingId=null, reviewPhoto=null;
+
+/* ---------- storage ---------- */
+function readLocal(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+async function readPublished(){try{const r=await fetch('assets/site-data.json',{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
+function build(pub,loc){
+  const d=Object.assign({},D,pub||{},loc||{});
+  d.content=Object.assign({},(pub&&pub.content)||{},(loc&&loc.content)||{});
+  if(d.contactPhoto){ if(!d.content['contact.photo']) d.content['contact.photo']=d.contactPhoto; delete d.contactPhoto; }
+  d.reviews=d.reviews||[]; d.partners=d.partners||[];
+  return d;
+}
+function persist(){
+  try{ localStorage.setItem(KEY,JSON.stringify(state)); return true; }
+  catch(e){ toast('Browser storage is full. Download site-data.json (Publish & Backup tab), then use fewer or smaller photos.',true); return false; }
+}
+let tt; function toast(m,err){const t=$('#toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',err?6000:2200)}
+
+/* ---------- images ---------- */
+function compress(file,max,q){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onerror=rej;
+    fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+      const s=Math.min(1,max/Math.max(im.width,im.height));
+      const w=Math.round(im.width*s),h=Math.round(im.height*s);
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+      res(c.toDataURL('image/jpeg',q));
+    };im.src=fr.result};
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- generated page editors ---------- */
+function fieldsHTML(page){
+  return page.groups.map(g=>`<div class="card"><div class="gname">${esc(g.name)}</div>`+g.fields.map(f=>{
+    const cur=state.content[f.k];
+    if(f.t==='image'){
+      return `<div class="imgf" data-img="${f.k}"><img src="${esc(cur||f.d)}" alt=""><div><label>${esc(f.l)}</label><input type="file" accept="image/*" data-file="${f.k}"><button class="btn outline small" data-reset="${f.k}" type="button">Use the original photo</button><p class="mini" data-state="${f.k}">${cur?'Custom photo in use':'Original photo in use'}</p></div></div>`;
+    }
+    const v=esc(cur!=null&&cur!==''?cur:f.d);
+    return `<label>${esc(f.l)}</label>`+(f.t==='area'?`<textarea data-k="${f.k}" data-def="${esc(f.d)}">${v}</textarea>`:`<input type="text" data-k="${f.k}" data-def="${esc(f.d)}" value="${v}">`);
+  }).join('')+`</div>`).join('');
+}
+function mountFields(pid,target){
+  const page=S.pages.find(p=>p.id===pid);
+  const el=$(target); el.innerHTML=fieldsHTML(page);
+  $$('[data-file]',el).forEach(inp=>inp.onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{
+      const url=await compress(f,1400,.82), k=inp.dataset.file;
+      pending[k]=url; const box=$(`[data-img="${k}"]`,el);
+      $('img',box).src=url; box.classList.add('changed'); $(`[data-state="${k}"]`,el).textContent='New photo chosen. Press Save to keep it.';
+    }catch(err){toast('That photo could not be read. Try a JPG or PNG.',true)}
+  });
+  $$('[data-reset]',el).forEach(b=>b.onclick=()=>{
+    const k=b.dataset.reset, f=page.groups.flatMap(g=>g.fields).find(x=>x.k===k), box=$(`[data-img="${k}"]`,el);
+    pending[k]='__reset__'; $('img',box).src=f.d; box.classList.add('changed'); $(`[data-state="${k}"]`,el).textContent='Original photo will be restored. Press Save.';
+  });
+}
+function collectFields(pid,target){
+  const el=$(target), c=state.content;
+  $$('[data-k]',el).forEach(i=>{
+    const v=i.value.trim();
+    if(!v||v===i.dataset.def) delete c[i.dataset.k]; else c[i.dataset.k]=v;
+  });
+  const page=S.pages.find(p=>p.id===pid);
+  page.groups.flatMap(g=>g.fields).filter(f=>f.t==='image').forEach(f=>{
+    if(pending[f.k]==='__reset__') delete c[f.k]; else if(pending[f.k]) c[f.k]=pending[f.k];
+    delete pending[f.k];
+  });
+}
+function savePage(pid,target,extra){
+  collectFields(pid,target); if(extra)extra();
+  if(persist()){ toast('Saved. Open the page to check it.'); mountFields(pid,target); }
+}
+
+/* ---------- partners ---------- */
+function renderPartners(){
+  const el=$('#partnerList');
+  if(!partners.length){el.innerHTML='<p class="hint" style="margin:0 0 1rem">No partners added. The partners section is currently hidden on the Our Story page.</p>';return}
+  el.innerHTML=partners.map((p,i)=>`<div class="partner-card" data-i="${i}">
+    <div class="head"><span>Partner ${i+1}</span><span>
+      <button class="btn outline small" data-act="up" ${i===0?'disabled':''}>↑</button>
+      <button class="btn outline small" data-act="down" ${i===partners.length-1?'disabled':''}>↓</button>
+      <button class="btn danger small" data-act="del">Remove</button></span></div>
+    <div class="imgf"><img src="${esc(p.photo||'')}" alt="" ${p.photo?'':'style="visibility:hidden"'}><div><label>Photo</label><input type="file" accept="image/*" data-act="photo"><p class="mini">A portrait photo works best.</p></div></div>
+    <div class="row"><div><label>Name</label><input type="text" data-f="name" value="${esc(p.name)}"></div><div><label>Role (e.g. Partner, Director)</label><input type="text" data-f="role" value="${esc(p.role)}"></div></div>
+    <label>Description</label><textarea data-f="bio">${esc(p.bio)}</textarea></div>`).join('');
+  $$('.partner-card',el).forEach(card=>{
+    const i=+card.dataset.i;
+    $$('[data-f]',card).forEach(inp=>inp.oninput=()=>{partners[i][inp.dataset.f]=inp.value});
+    $('[data-act=photo]',card).onchange=async e=>{
+      const f=e.target.files[0]; if(!f)return;
+      try{partners[i].photo=await compress(f,800,.85);const im=$('img',card);im.src=partners[i].photo;im.style.visibility='visible'}catch(err){toast('That photo could not be read.',true)}
+    };
+    $$('button[data-act]',card).forEach(b=>b.onclick=()=>{
+      const a=b.dataset.act;
+      if(a==='del'){ if(!confirm('Remove this partner?'))return; partners.splice(i,1); }
+      else if(a==='up'){ [partners[i-1],partners[i]]=[partners[i],partners[i-1]]; }
+      else if(a==='down'){ [partners[i+1],partners[i]]=[partners[i],partners[i+1]]; }
+      renderPartners();
+    });
+  });
+}
+
+/* ---------- reviews ---------- */
+function renderReviews(){
+  const el=$('#reviewList');
+  if(!state.reviews.length){el.innerHTML='<p class="hint">No reviews yet.</p>';return}
+  el.innerHTML=state.reviews.map(r=>`<div class="review-item">
+    ${r.photo?`<img class="av" src="${esc(r.photo)}" alt="">`:'<div class="av">No photo</div>'}
+    <div><strong>${esc(r.name)}</strong><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><p style="margin:.3rem 0 0;font-size:.92rem">${esc(r.text)}</p></div>
+    <div style="display:flex;flex-direction:column;gap:.4rem"><button class="btn outline small" data-edit="${r.id}">Edit</button><button class="btn danger small" data-del="${r.id}">Remove</button></div></div>`).join('');
+  $$('[data-edit]',el).forEach(b=>b.onclick=()=>startEdit(+b.dataset.edit));
+  $$('[data-del]',el).forEach(b=>b.onclick=()=>{
+    if(!confirm('Remove this review?'))return;
+    state.reviews=state.reviews.filter(r=>r.id!==+b.dataset.del);
+    if(persist()){renderReviews();toast('Review removed.')}
+  });
+}
+function resetReviewForm(){
+  editingId=null;reviewPhoto=null;
+  $('#rname').value='';$('#rtext').value='';$('#rrating').value='5';$('#rphoto').value='';
+  $('#rpreview').style.display='none';$('#rformTitle').textContent='Add a review';
+  $('#rsave').textContent='Add review';$('#rcancel').style.display='none';
+}
+function startEdit(id){
+  const r=state.reviews.find(x=>x.id===id); if(!r)return;
+  editingId=id;reviewPhoto=r.photo||null;
+  $('#rname').value=r.name;$('#rtext').value=r.text;$('#rrating').value=String(r.rating);
+  const pv=$('#rpreview'); if(r.photo){pv.src=r.photo;pv.style.display='block'}else pv.style.display='none';
+  $('#rformTitle').textContent='Edit review';$('#rsave').textContent='Save changes';$('#rcancel').style.display='inline-block';
+  $('#rname').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('#rphoto').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{reviewPhoto=await compress(f,300,.85);const pv=$('#rpreview');pv.src=reviewPhoto;pv.style.display='block'}catch(err){toast('That photo could not be read.',true)}
+};
+$('#rcancel').onclick=resetReviewForm;
+$('#rsave').onclick=()=>{
+  const name=$('#rname').value.trim(),text=$('#rtext').value.trim();
+  if(!name||!text){toast('Please enter the name and the review text.',true);return}
+  const rating=+$('#rrating').value;
+  if(editingId){
+    const r=state.reviews.find(x=>x.id===editingId); Object.assign(r,{name,text,rating,photo:reviewPhoto});
+  }else state.reviews.unshift({id:Date.now(),name,rating,text,photo:reviewPhoto});
+  if(persist()){resetReviewForm();renderReviews();toast('Review saved.')}
+};
+
+/* ---------- contact ---------- */
+function loadContact(){ ['wa','phone','maps','address','ig'].forEach(k=>$('#'+k).value=state[k]||D[k]); }
+function saveContactDetails(){
+  ['wa','phone','maps','address','ig'].forEach(k=>{state[k]=$('#'+k).value.trim()||D[k]});
+  state.wa=state.wa.replace(/\D/g,'')||D.wa;
+  $('#wa').value=state.wa;
+}
+
+/* ---------- publish ---------- */
+function updateDl(){
+  const kb=Math.round(new Blob([JSON.stringify(state)]).size/1024);
+  $('#dlinfo').textContent='File size: '+(kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB');
+}
+$('#dl').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-data.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('#imp').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    state=build(data,null); if(persist()){toast('Backup loaded.');initUI()}
+  }catch(err){toast('That file is not a valid site-data.json.',true)}
+};
+$('#clear').onclick=()=>{
+  if(!confirm('Discard all changes made in this browser that you have not published?'))return;
+  localStorage.removeItem(KEY);location.reload();
+};
+
+/* ---------- tabs + boot ---------- */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+  if(t.dataset.p==='publish')updateDl();
+  scrollTo({top:0});
+});
+function initUI(){
+  pending={};
+  mountFields('home','#home-fields');
+  mountFields('about','#about-fields');
+  mountFields('reviews','#reviews-fields');
+  mountFields('contact','#contact-fields');
+  partners=JSON.parse(JSON.stringify(state.partners||[]));
+  renderPartners();renderReviews();loadContact();resetReviewForm();updateDl();
+}
+$('#addPartner').onclick=()=>{partners.push({id:Date.now(),name:'',role:'',bio:'',photo:null});renderPartners();const c=$$('.partner-card');c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})};
+$('#save-home').onclick=()=>savePage('home','#home-fields');
+$('#save-about').onclick=()=>savePage('about','#about-fields',()=>{
+  const clean=partners.filter(p=>(p.name||'').trim());
+  state.partners=clean.map(p=>({id:p.id,name:p.name.trim(),role:(p.role||'').trim(),bio:(p.bio||'').trim(),photo:p.photo||null}));
+  partners=JSON.parse(JSON.stringify(state.partners));renderPartners();
+});
+$('#save-reviews').onclick=()=>savePage('reviews','#reviews-fields');
+$('#save-contact').onclick=()=>savePage('contact','#contact-fields',saveContactDetails);
+
+(async function(){
+  const pub=await readPublished();
+  state=build(pub,readLocal());
+  initUI();
+})();
+</script>
+</body>
+</html>
