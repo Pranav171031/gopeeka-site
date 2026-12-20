@@ -4,7 +4,7 @@ window.SITE_SCHEMA={
   "wa": "919876543210",
   "phone": "+91 98765 43210",
   "maps": "https://maps.app.goo.gl/vyhjNK3Mhm4xspzY6",
-  "address": "Birhana Road, Kanpur",
+  "address": "59/44 Birhana Road, Kanpur 208001",
   "ig": "https://www.instagram.com/gopeekajewels/",
   "reviews": [
    {
@@ -291,20 +291,20 @@ window.SITE_SCHEMA={
       {
        "k": "home.mz1",
        "t": "image",
-       "l": "Damak tile",
-       "d": "assets/img/campaign-hero-shot.jpg"
+       "l": "Damak tile (first slide)",
+       "d": "assets/img/tile/damak_1.jpg"
       },
       {
        "k": "home.mz2",
        "t": "image",
-       "l": "Polki tile",
-       "d": "assets/img/modern-festive-jewellery.jpg"
+       "l": "Polki tile (first slide)",
+       "d": "assets/img/tile/polki_1.jpg"
       },
       {
        "k": "home.mz3",
        "t": "image",
-       "l": "Gold and diamonds tile",
-       "d": "assets/img/gold-1.jpg"
+       "l": "Diamond jewellery tile (first slide)",
+       "d": "assets/img/tile/diamond_1.jpg"
       },
       {
        "k": "home.storeImg",
@@ -345,19 +345,31 @@ window.SITE_SCHEMA={
        "k": "about.title",
        "t": "text",
        "l": "Heading",
-       "d": "A family house in Kanpur."
+       "d": "A legacy of trust, craft and cherished moments."
       },
       {
        "k": "about.p1",
        "t": "area",
        "l": "Paragraph 1",
-       "d": "Founded in 1998 by Mrs. Shaila Agarwal and Mr. Rajiv Agarwal as GRS Jewellers, our house grew on honest craft and warm relationships. In 2025 their sons Manav and Pranav gave it a fresh identity as Gopeeka Jewels: the same devotion to craft, with lighter, more graceful designs."
+       "d": "Rooted in a legacy that dates back to 1998, our journey began as GRS Jewellers, founded by Mrs. Shaila Agarwal and her son, Mr. Rajiv Agarwal. Over the years, it has grown into a legacy built on trust, craftsmanship and a deep appreciation for fine jewellery."
       },
       {
        "k": "about.p2",
        "t": "area",
        "l": "Paragraph 2",
-       "d": "Diamond, gold, silver and polki jewellery, made for weddings, festivals and everyday elegance."
+       "d": "Today, this legacy enters a new chapter as Gopeeka Jewels. Carrying forward 27 years of heritage, the third generation, Manav Agarwal and Pranav Agarwal, bring a fresh perspective to the family business, blending traditional values with a contemporary vision."
+      },
+      {
+       "k": "about.p3",
+       "t": "area",
+       "l": "Paragraph 3",
+       "d": "At Gopeeka Jewels, we believe jewellery is more than an adornment; it is an expression of individuality, emotion and timeless elegance."
+      },
+      {
+       "k": "about.p4",
+       "t": "area",
+       "l": "Paragraph 4",
+       "d": "As we look ahead, our promise remains the same — to honour our heritage while creating pieces that become a part of your most cherished moments."
       },
       {
        "k": "about.img",
@@ -368,43 +380,31 @@ window.SITE_SCHEMA={
      ]
     },
     {
-     "name": "Our promises (three cards)",
+     "name": "Two cards",
      "fields": [
       {
        "k": "about.v1t",
        "t": "text",
        "l": "Card 1 heading",
-       "d": "Hallmarked gold"
+       "d": "Certified Diamonds"
       },
       {
        "k": "about.v1p",
        "t": "area",
        "l": "Card 1 text",
-       "d": "BIS hallmarked gold and IGI certified diamonds where stated, for complete peace of mind."
+       "d": "IGI certified diamonds and BIS hallmarked gold,\nchosen for brilliance and complete peace of mind."
       },
       {
        "k": "about.v2t",
        "t": "text",
        "l": "Card 2 heading",
-       "d": "Family trust"
+       "d": "Generations of Trust"
       },
       {
        "k": "about.v2p",
        "t": "area",
        "l": "Card 2 text",
-       "d": "Three generations. Families who return for every milestone."
-      },
-      {
-       "k": "about.v3t",
-       "t": "text",
-       "l": "Card 3 heading",
-       "d": "Easy to wear"
-      },
-      {
-       "k": "about.v3p",
-       "t": "area",
-       "l": "Card 3 text",
-       "d": "Minimalist, graceful pieces you can put on every day, not only for big occasions."
+       "d": "Three generations of craftsmanship,\nand families who return for every milestone."
       }
      ]
     },
@@ -422,23 +422,6 @@ window.SITE_SCHEMA={
        "t": "area",
        "l": "Short introduction (optional)",
        "d": ""
-      }
-     ]
-    },
-    {
-     "name": "Bottom of the page",
-     "fields": [
-      {
-       "k": "about.ctaTitle",
-       "t": "text",
-       "l": "Heading",
-       "d": "Come and see the pieces."
-      },
-      {
-       "k": "about.ctaText",
-       "t": "area",
-       "l": "Text",
-       "d": "Visit our showroom on Birhana Road, or message us on WhatsApp."
       }
      ]
     }
