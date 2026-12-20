@@ -168,12 +168,6 @@ window.SITE_SCHEMA={
      "name": "Collection 04: Kaleidoscope",
      "fields": [
       {
-       "k": "home.c4Text",
-       "t": "area",
-       "l": "Description (the heading \"Kaleidoscope\" is fixed)",
-       "d": "An expression of timeless grandeur — rubies, emeralds, blues and pinks set in sparkling diamonds and gold for those who love a touch of colour."
-      },
-      {
        "k": "home.c4Img1",
        "t": "image",
        "l": "Photo 1 (top left)",
@@ -311,12 +305,6 @@ window.SITE_SCHEMA={
        "t": "image",
        "l": "Gold and diamonds tile",
        "d": "assets/img/gold-1.jpg"
-      },
-      {
-       "k": "home.mz4",
-       "t": "image",
-       "l": "Kaleidoscope bracelet",
-       "d": "assets/img/kal-1.jpg"
       },
       {
        "k": "home.storeImg",
