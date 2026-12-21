@@ -85,19 +85,19 @@ window.SITE_SCHEMA={
      ]
     },
     {
-     "name": "Collection 01: Temple jewellery",
+     "name": "Collection 01: Gold jewellery",
      "fields": [
       {
        "k": "home.c1Title",
        "t": "text",
        "l": "Heading",
-       "d": "Temple jewellery"
+       "d": "Gold jewellery"
       },
       {
        "k": "home.c1Text",
        "t": "area",
        "l": "Description",
-       "d": "Rooted in tradition and inspired by India's rich artistic heritage. Our temple jewellery celebrates intricate craftsmanship, timeless motifs and regal elegance — creations made for weddings, festivities and generations to cherish."
+       "d": "Discover gold jewellery defined by intricate craftsmanship, timeless motifs and regal elegance — thoughtfully selected for weddings, festivities and generations to cherish."
       },
       {
        "k": "home.c1Img1",
@@ -126,7 +126,7 @@ window.SITE_SCHEMA={
        "k": "home.c2Text",
        "t": "area",
        "l": "Description",
-       "d": "An ode to timeless Indian craftsmanship. Our polki creations bring together uncut diamonds, precious stones and intricate detailing. Each piece reflects an enduring elegance, created to make life's most special moments unforgettable."
+       "d": "An ode to timeless Indian craftsmanship. Our polki collections bring together uncut diamonds, precious stones and intricate detailing. Each piece reflects an enduring elegance, designed to make life's most special moments unforgettable."
       },
       {
        "k": "home.c2Img1",
