@@ -3,7 +3,7 @@ window.SITE_SCHEMA={
  "defaults": {
   "wa": "919876543210",
   "phone": "+91 98765 43210",
-  "maps": "https://maps.app.goo.gl/vyhjNK3Mhm4xspzY6",
+  "maps": "https://maps.app.goo.gl/L1GHYxALEWEpE93CA",
   "address": "59/44 Birhana Road, Kanpur 208001",
   "ig": "https://www.instagram.com/gopeekajewels/",
   "reviews": [
@@ -80,7 +80,8 @@ window.SITE_SCHEMA={
        "t": "image",
        "l": "Photo",
        "d": "assets/img/contemporary-pink-theme.jpg"
-      }
+      },
+      {"k": "home.houseImg2", "t": "image", "l": "Second photo", "d": "assets/img/gold-1.jpg"}
      ]
     },
     {
@@ -291,7 +292,7 @@ window.SITE_SCHEMA={
       {
        "k": "home.mz1",
        "t": "image",
-       "l": "Damak tile (first slide)",
+       "l": "Gold Jewellery tile (first slide)",
        "d": "assets/img/tile/damak_1.jpg"
       },
       {
@@ -392,7 +393,7 @@ window.SITE_SCHEMA={
        "k": "about.v1p",
        "t": "area",
        "l": "Card 1 text",
-       "d": "IGI certified diamonds and BIS hallmarked gold,\nchosen for brilliance and complete peace of mind."
+       "d": "Certified diamonds,\nchosen for brilliance and complete peace of mind."
       },
       {
        "k": "about.v2t",
@@ -405,7 +406,9 @@ window.SITE_SCHEMA={
        "t": "area",
        "l": "Card 2 text",
        "d": "Three generations of craftsmanship,\nand families who return for every milestone."
-      }
+      },
+      {"k": "about.v3t", "t": "text", "l": "BIS card heading", "d": "BIS Hallmarked Gold"},
+      {"k": "about.v3p", "t": "area", "l": "BIS card text", "d": "Gold hallmarked to BIS standards,\nso you can be sure of its purity."}
      ]
     },
     {
@@ -480,7 +483,7 @@ window.SITE_SCHEMA={
        "k": "contact.sub",
        "t": "text",
        "l": "Line under the title",
-       "d": "Visit the showroom or message us on WhatsApp."
+       "d": "Visit our showroom or message us on WhatsApp."
       }
      ]
     },

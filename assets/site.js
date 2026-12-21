@@ -25,7 +25,7 @@
     d.content = Object.assign({}, (pub && pub.content) || {}, (loc && loc.content) || {});
     // older versions stored the contact photo separately
     if (d.contactPhoto && !d.content['contact.photo']) d.content['contact.photo'] = d.contactPhoto;
-    if ((d.maps || '').match(/maps\/search|maps\/place/)) d.maps = D.maps;
+    if ((d.maps || '').match(/maps\/search|maps\/place|vyhjNK3Mhm4xspzY6|maps\?q=26\.463355/)) d.maps = D.maps;
     return d;
   }
 
