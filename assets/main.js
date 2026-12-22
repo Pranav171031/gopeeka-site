@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reduce=true; /* animations switched off site-wide */
 /* body.static (homepage) = no scroll-triggered animation */
-const STATIC=document.body.classList.contains('static');
+const STATIC=true;
 const hd=$('header'),prog=$('.prog'),up=$('.top');
 
 function par(){
@@ -102,7 +102,7 @@ if(q)q.onsubmit=e=>{
   e.preventDefault();
   const f=new FormData(q);
   const t=`Hello Gopeeka Jewels, I am ${f.get('n')}. I am interested in: ${f.get('i')}. ${f.get('m')||''}`;
-  open('https://wa.me/919876543210?text='+encodeURIComponent(t),'_blank');
+  open('https://wa.me/919129518880?text='+encodeURIComponent(t),'_blank');
 };
 
 /* Robust image load fade-in */

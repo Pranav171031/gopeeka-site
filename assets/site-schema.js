@@ -1,8 +1,8 @@
 /* Auto-generated list of every editable text and photo, with its original value. */
 window.SITE_SCHEMA={
  "defaults": {
-  "wa": "919876543210",
-  "phone": "+91 98765 43210",
+  "wa": "919129518880",
+  "phone": "+91 91295 18880",
   "maps": "https://maps.app.goo.gl/L1GHYxALEWEpE93CA",
   "address": "59/44 Birhana Road, Kanpur 208001",
   "ig": "https://www.instagram.com/gopeekajewels/",

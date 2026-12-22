@@ -3,7 +3,7 @@
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, INTERVAL=5200;
   document.querySelectorAll('.slides').forEach(function(tile,k){
     var im=[].slice.call(tile.querySelectorAll(':scope > img'));
-    if(im.length<2) return;
+    return; /* slideshow switched off: first photo stays */
     var dots=document.createElement('em');
     dots.className='sl-dots'; dots.setAttribute('aria-hidden','true'); dots.style.setProperty('--dur',INTERVAL+'ms');
     im.forEach(function(){dots.appendChild(document.createElement('i'));});

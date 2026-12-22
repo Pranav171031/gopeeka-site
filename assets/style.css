@@ -979,3 +979,17 @@ body.coll section.s{padding-left:0!important;padding-right:0!important}
 body.coll .coll-gallery.ten .cg:last-child{grid-column:1/-1!important;aspect-ratio:2.6/1!important}
 @media(max-width:700px){body.coll .coll-gallery.ten .cg:first-child{grid-column:1/-1!important}body.coll .coll-gallery.ten .cg:last-child{aspect-ratio:16/10!important}}
 .visit-btns a.ig span{color:#8a6420}
+
+/* ===== v22: all animation off ===== */
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{scroll-behavior:auto!important}
+.ax{opacity:1!important;transform:rotate(var(--r,0deg))!important}
+.rv{opacity:1!important;transform:none!important}
+.irv img,.js .irv:not(.on) img{transform:none!important}
+.hero h1 span i{transform:none!important}
+.hero .lead,.hero .cta{opacity:1!important}
+.arch .vid{clip-path:none!important}.arch video{transform:none!important}
+.p4 img+img{opacity:0!important}
+.hint::after{transform:none!important}
+.marquee div{transform:none!important}
+.stats.wait>div{opacity:1!important;transform:none!important}
